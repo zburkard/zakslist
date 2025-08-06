@@ -1,36 +1,125 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ZaksList - Modern Marketplace
+
+A modernized, sleek version of Craigslist built with Next.js, TypeScript, and Tailwind CSS. Users can create posts to sell items with descriptions and prices.
+
+## Features
+
+- 🏠 **Modern UI/UX** - Clean, responsive design with smooth animations
+- 🔍 **Search & Filter** - Search posts by title/description and filter by category
+- 👤 **User Authentication** - Register, login, and manage your account
+- 📝 **Create Posts** - Easy-to-use form for creating new listings
+- 📱 **Responsive Design** - Works perfectly on desktop, tablet, and mobile
+- 🗄️ **Database** - SQLite database with Prisma ORM
+- 🔒 **Secure** - Password hashing and input validation
+
+## Tech Stack
+
+- **Frontend**: Next.js 15, React 19, TypeScript
+- **Styling**: Tailwind CSS 4, Radix UI components
+- **Database**: SQLite with Prisma ORM
+- **Authentication**: bcryptjs for password hashing
+- **Icons**: Lucide React
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd zakslist
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Set up the database:
+```bash
+npx prisma db push
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Seed the database with sample data:
+```bash
+npm run seed
+```
 
-## Learn More
+5. Start the development server:
+```bash
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+6. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Usage
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Sample Accounts
 
-## Deploy on Vercel
+The seed script creates two sample accounts:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Email**: john@example.com, **Password**: password123
+- **Email**: jane@example.com, **Password**: password123
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Features
+
+1. **Browse Posts**: View all available posts on the homepage
+2. **Search**: Use the search bar to find specific items
+3. **Filter**: Click category buttons to filter posts
+4. **Create Account**: Register for a new account
+5. **Sign In**: Login with existing credentials
+6. **Create Post**: Click "Post Ad" to create a new listing
+7. **View Details**: Click on any post to see more information
+
+## Project Structure
+
+```
+src/
+├── app/                 # Next.js app directory
+│   ├── api/            # API routes
+│   ├── globals.css     # Global styles
+│   ├── layout.tsx      # Root layout
+│   └── page.tsx        # Home page
+├── components/         # React components
+│   ├── ui/            # Reusable UI components
+│   ├── Header.tsx     # Navigation header
+│   ├── PostCard.tsx   # Individual post display
+│   ├── CreatePostModal.tsx # Post creation modal
+│   ├── LoginModal.tsx # Authentication modal
+│   └── CategoryFilter.tsx # Category filtering
+└── lib/               # Utility functions
+    ├── prisma.ts      # Database client
+    └── utils.ts       # Helper functions
+```
+
+## API Endpoints
+
+- `GET /api/posts` - Get all posts with pagination and filtering
+- `POST /api/posts` - Create a new post
+- `POST /api/users` - Register a new user
+- `POST /api/auth/login` - User login
+
+## Database Schema
+
+### User
+- id, email, name, password, createdAt, updatedAt
+
+### Post
+- id, title, description, price, category, location, images, contactInfo, isActive, createdAt, updatedAt, userId
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
+
+## License
+
+This project is open source and available under the [MIT License](LICENSE).
